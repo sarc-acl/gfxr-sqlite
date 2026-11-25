@@ -3981,7 +3981,7 @@ void VulkanSqliteConsumerExt::Process_vkCreateGraphicsPipelines(
             auto renderingCreateInfo = pipelineRenderingCreateInfo->decoded_value;
             viewMask = renderingCreateInfo->viewMask;
             depthAttachmentFormat = renderingCreateInfo->depthAttachmentFormat;
-            stencilAttachmentFormat = renderingCreateInfo->depthAttachmentFormat;
+            stencilAttachmentFormat = renderingCreateInfo->stencilAttachmentFormat;
         }
 
         auto pipeline = pipelines[i];
@@ -10055,29 +10055,53 @@ void VulkanSqliteConsumerExt::Process_vkCreatePipelineBinariesKHR(
         }
     }
 
-    // pipeline can be NULL
-    std::optional<int64_t> sourcePipelineId = std::nullopt;
-    auto pipelineIter = context.pipelineHandleToId.find(ToInt64(args.device));
-    if (pipelineIter != context.pipelineHandleToId.end())
+    // sourcePipelineId is set from pCreateInfo->pipeline only when that member is non-NULL (the "pipeline is a
+    // handle" path). Per the spec (VUID VkPipelineBinaryCreateInfoKHR-pKeysAndDataInfo-09619) exactly one of
+    // pipeline / pKeysAndDataInfo / pPipelineCreateInfo is non-NULL, so on the pKeysAndDataInfo and
+    // pPipelineCreateInfo paths pipeline is VK_NULL_HANDLE and there is no source pipeline handle to record.
+    auto [pipelineBinariesValid, pipelineBinaries, pipelineBinaryCount] = GetHandleArray(&binaries->pPipelineBinaries);
+
+    // A failed create (e.g. VK_ERROR_OUT_OF_HOST_MEMORY) may still record a non-empty pPipelineBinaries whose
+    // handles are null/garbage; return early so nothing reaches pipelineBinaryHandleToId and a failed call does
+    // not log a spurious "Failed to find pipeline" warning for a handle that produced no binaries.
+    if ((args.result != VK_SUCCESS && args.result != VK_INCOMPLETE) || !pipelineBinariesValid)
     {
-        sourcePipelineId = pipelineIter->second;
+        return;
     }
 
-    auto [pipelineBinariesValid, pipelineBinaries, pipelineBinaryCount] = GetHandleArray(&binaries->pPipelineBinaries);
+    std::optional<int64_t> sourcePipelineId = std::nullopt;
+    if (createInfo->pipeline != format::kNullHandleId)
+    {
+        auto pipelineIter = context.pipelineHandleToId.find(ToInt64(createInfo->pipeline));
+        if (pipelineIter == context.pipelineHandleToId.end())
+        {
+            LOG_CMD_WARNING("Failed to find pipeline with handle %" PRIu64 ", setting foreign key to NULL",
+                            createInfo->pipeline);
+        }
+        else
+        {
+            sourcePipelineId = pipelineIter->second;
+        }
+    }
 
     for (size_t i = 0; i < pipelineBinaryCount; ++i)
     {
         auto pipelineBinary = pipelineBinaries[i];
+        // A null handle was never a real binary; skip it rather than recording it.
+        if (pipelineBinary == format::kNullHandleId)
+        {
+            continue;
+        }
         uint32_t keySize = 0;
         size_t dataSize = 0;
         if (keysAndDataValid)
         {
-            if (keysCount <= i)
+            if (i < keysCount)
             {
                 keySize = keysArray[i].decoded_value->keySize;
                 // TODO handle key (byte array)
             }
-            if (datasCount <= i)
+            if (i < datasCount)
             {
                 dataSize = datasArray[i].decoded_value->dataSize;
                 // TODO handle data (void* to binary data)
