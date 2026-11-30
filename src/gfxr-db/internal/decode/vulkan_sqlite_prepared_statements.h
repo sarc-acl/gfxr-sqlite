@@ -695,7 +695,7 @@ struct VulkanSqlitePreparedStatements
         const uint32_t nextStage,
         const uint32_t codeType,
         const uint64_t codeSize,
-        const std::string_view entryPointName,
+        const std::optional<std::string_view> entryPointName,
         const uint64_t apiEventId
     );
     void InsertShaderObjectDescriptorSetLayout(

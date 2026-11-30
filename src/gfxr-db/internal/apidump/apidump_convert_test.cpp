@@ -711,6 +711,35 @@ std::string DescriptorMapping(const char* index, const char* source, const std::
            + sourceDataMember + "]}]}";
 }
 
+/** A vkCreateShadersEXT creating one compute shader object, with the given pNext and pName members. */
+std::string CreateShader(const std::string& pNext, const std::string& pName)
+{
+    const std::string createInfo =
+        "{\"type\":\"const VkShaderCreateInfoEXT\",\"name\":\"[0]\",\"address\":\"0x4000\",\"members\":["
+        + Value("VkStructureType", "sType", "VK_STRUCTURE_TYPE_SHADER_CREATE_INFO_EXT") + "," + pNext + ","
+        + Value("VkShaderCreateFlagsEXT", "flags", "0")
+        + "," + Value("VkShaderStageFlagBits", "stage", "VK_SHADER_STAGE_COMPUTE_BIT") + ","
+        + Value("VkShaderStageFlags", "nextStage", "0") + ","
+        + Value("VkShaderCodeTypeEXT", "codeType", "VK_SHADER_CODE_TYPE_SPIRV_EXT") + ","
+        + Value("size_t", "codeSize", "0") + "," + Address("const void*", "pCode", "NULL") + "," + pName + ","
+        + Value("uint32_t", "setLayoutCount", "0") + ","
+        + Address("const VkDescriptorSetLayout*", "pSetLayouts", "NULL") + ","
+        + Value("uint32_t", "pushConstantRangeCount", "0") + ","
+        + Address("const VkPushConstantRange*", "pPushConstantRanges", "NULL") + ","
+        + Address("const VkSpecializationInfo*", "pSpecializationInfo", "NULL") + "]}";
+
+    return Call(
+        "vkCreateShadersEXT",
+        Value("VkDevice", "device", "0x10") + "," + Value("uint32_t", "createInfoCount", "1")
+            + ",{\"type\":\"const VkShaderCreateInfoEXT*\",\"name\":\"pCreateInfos\",\"address\":\"0x4000\","
+              "\"elements\":["
+            + createInfo + "]}," + Address("const VkAllocationCallbacks*", "pAllocator", "address")
+            + ",{\"type\":\"VkShaderEXT*\",\"name\":\"pShaders\",\"address\":\"0x6000\",\"elements\":["
+              "{\"type\":\"VkShaderEXT\",\"name\":\"[0]\",\"address\":\"0x6000\",\"value\":\"0x30\"}]}",
+        "0"
+    );
+}
+
 /** A vkCreateShadersEXT whose create info chains descriptor heap mappings: one picking a struct member of
  * the sourceData union, and two picking one of its plain uint32_t members, which gfxreconstruct decodes
  * without a wrapper. */
@@ -741,32 +770,8 @@ std::string DescriptorMappingDump()
           )
         + "]}]}";
 
-    const std::string createInfo =
-        "{\"type\":\"const VkShaderCreateInfoEXT\",\"name\":\"[0]\",\"address\":\"0x4000\",\"members\":["
-        + Value("VkStructureType", "sType", "VK_STRUCTURE_TYPE_SHADER_CREATE_INFO_EXT") + "," + mappingInfo + ","
-        + Value("VkShaderCreateFlagsEXT", "flags", "0")
-        + "," + Value("VkShaderStageFlagBits", "stage", "VK_SHADER_STAGE_COMPUTE_BIT") + ","
-        + Value("VkShaderStageFlags", "nextStage", "0") + ","
-        + Value("VkShaderCodeTypeEXT", "codeType", "VK_SHADER_CODE_TYPE_SPIRV_EXT") + ","
-        + Value("size_t", "codeSize", "0") + "," + Address("const void*", "pCode", "NULL") + ","
-        + Value("const char*", "pName", "main") + "," + Value("uint32_t", "setLayoutCount", "0") + ","
-        + Address("const VkDescriptorSetLayout*", "pSetLayouts", "NULL") + ","
-        + Value("uint32_t", "pushConstantRangeCount", "0") + ","
-        + Address("const VkPushConstantRange*", "pPushConstantRanges", "NULL") + ","
-        + Address("const VkSpecializationInfo*", "pSpecializationInfo", "NULL") + "]}";
-
-    const std::string createShaders = Call(
-        "vkCreateShadersEXT",
-        Value("VkDevice", "device", "0x10") + "," + Value("uint32_t", "createInfoCount", "1")
-            + ",{\"type\":\"const VkShaderCreateInfoEXT*\",\"name\":\"pCreateInfos\",\"address\":\"0x4000\","
-              "\"elements\":["
-            + createInfo + "]}," + Address("const VkAllocationCallbacks*", "pAllocator", "address")
-            + ",{\"type\":\"VkShaderEXT*\",\"name\":\"pShaders\",\"address\":\"0x6000\",\"elements\":["
-              "{\"type\":\"VkShaderEXT\",\"name\":\"[0]\",\"address\":\"0x6000\",\"value\":\"0x30\"}]}",
-        "0"
-    );
-
-    return "[{\"frameNumber\":\"0\",\"apiCalls\":[" + createShaders + "]}]";
+    return "[{\"frameNumber\":\"0\",\"apiCalls\":["
+           + CreateShader(mappingInfo, Value("const char*", "pName", "main")) + "]}]";
 }
 
 /** Converts DescriptorMappingDump and checks each sourceData recorded exactly the member its source selects. */
@@ -820,6 +825,83 @@ void CheckDescriptorMappingSourceData()
         std::printf("  info  recorded sourceData members: %s\n", actual.c_str());
     }
     Expect("each sourceData recorded the member its source selects", actual == expected);
+}
+
+/** A shader object and a compute pipeline stage without pName, which is invalid but must not crash the conversion. */
+std::string NullEntryPointDump()
+{
+    const std::string stage =
+        "{\"type\":\"VkPipelineShaderStageCreateInfo\",\"name\":\"stage\",\"members\":["
+        + Value("VkStructureType", "sType", "VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO") + ","
+        + Address("const void*", "pNext", "address") + "," + Value("VkPipelineShaderStageCreateFlags", "flags", "0")
+        + "," + Value("VkShaderStageFlagBits", "stage", "VK_SHADER_STAGE_COMPUTE_BIT") + ","
+        + Value("VkShaderModule", "module", "0x90") + "," + Address("const char*", "pName", "NULL") + ","
+        + Address("const VkSpecializationInfo*", "pSpecializationInfo", "NULL") + "]}";
+
+    const std::string createInfo =
+        "{\"type\":\"const VkComputePipelineCreateInfo\",\"name\":\"[0]\",\"address\":\"0x7000\",\"members\":["
+        + Value("VkStructureType", "sType", "VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO") + ","
+        + Address("const void*", "pNext", "address") + "," + Value("VkPipelineCreateFlags", "flags", "0") + ","
+        + stage + "," + Value("VkPipelineLayout", "layout", "0x20") + ","
+        + Value("VkPipeline", "basePipelineHandle", "0x0") + "," + Value("int32_t", "basePipelineIndex", "0") + "]}";
+
+    const std::string createPipeline = Call(
+        "vkCreateComputePipelines",
+        Value("VkDevice", "device", "0x10") + "," + Value("VkPipelineCache", "pipelineCache", "0x0") + ","
+            + Value("uint32_t", "createInfoCount", "1")
+            + ",{\"type\":\"const VkComputePipelineCreateInfo*\",\"name\":\"pCreateInfos\",\"address\":\"0x7000\","
+              "\"elements\":["
+            + createInfo + "]}," + Address("const VkAllocationCallbacks*", "pAllocator", "address")
+            + ",{\"type\":\"VkPipeline*\",\"name\":\"pPipelines\",\"address\":\"0x8000\",\"elements\":["
+              "{\"type\":\"VkPipeline\",\"name\":\"[0]\",\"address\":\"0x8000\",\"value\":\"0x40\"}]}",
+        "0"
+    );
+
+    return "[{\"frameNumber\":\"0\",\"apiCalls\":["
+           + CreateShader(Address("const void*", "pNext", "address"), Address("const char*", "pName", "NULL")) + ","
+           + createPipeline + "]}]";
+}
+
+/** Converts NullEntryPointDump and checks both were recorded, without an entry point name. */
+void CheckNullEntryPoint()
+{
+    std::printf("converting a shader object and a pipeline stage without pName\n");
+
+    const auto dump     = std::filesystem::temp_directory_path() / "apidump_null_entry_point_test.apidump";
+    const auto database = std::filesystem::temp_directory_path() / "apidump_null_entry_point_test.sqlite3";
+    std::error_code ignored;
+    std::filesystem::remove(database, ignored);
+
+    {
+        std::ofstream out(dump, std::ios::binary | std::ios::trunc);
+        out << NullEntryPointDump();
+    }
+
+    std::vector<std::string> errors;
+    gfxrSqlite::CreateDBHelper helper{ dump.string(),
+                                       database.string(),
+                                       std::nullopt,
+                                       /*enforceForeignKeys=*/false,
+                                       [&errors](const std::string& error) { errors.push_back(error); } };
+    helper.createDatabase();
+
+    for (const auto& error : errors)
+    {
+        std::printf("  FAIL  conversion reported: %s\n", error.c_str());
+        ++g_failures;
+    }
+
+    sqlite3* db = helper.getDB();
+    Expect("null entry point: database was created", db != nullptr);
+    if (db == nullptr)
+    {
+        return;
+    }
+
+    Expect("the shader object was recorded with a NULL entry point",
+           QueryScalar(db, "select count(*) from shaderObjects where entryPointName is null") == 1);
+    Expect("the pipeline stage was recorded with an empty entry point",
+           QueryScalar(db, "select count(*) from pipelineStages where entryPointName = ''") == 1);
 }
 
 } // namespace
@@ -945,6 +1027,7 @@ int main()
     CheckRaytracingBuildGeometries();
     CheckPointerGeometryEdgeCases();
     CheckDescriptorMappingSourceData();
+    CheckNullEntryPoint();
 
     if (g_failures == 0)
     {
