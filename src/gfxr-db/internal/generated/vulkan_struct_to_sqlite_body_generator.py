@@ -79,6 +79,7 @@ class VulkanStructToSqliteBodyGenerator(VulkanBaseGenerator):
             'VkPipelineCacheCreateInfo',
             'VkShaderModuleCreateInfo',
             'VkPipelineExecutableStatisticKHR',
+            'VkDescriptorSetAndBindingMappingEXT',
         }
 
         self.formatAsHex = {

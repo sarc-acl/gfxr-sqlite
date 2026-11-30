@@ -12989,25 +12989,6 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     }
 }
 
-void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkDescriptorSetAndBindingMappingEXT* data, std::string_view typeName)
-{
-    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
-    if (data && data->decoded_value)
-    {
-        [[maybe_unused]] const VkDescriptorSetAndBindingMappingEXT& decoded_value = *data->decoded_value;
-        [[maybe_unused]] const Decoded_VkDescriptorSetAndBindingMappingEXT& meta_struct = *data;
-        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
-        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
-        FieldToSqlite(statements, memberInfo, 2, "descriptorSet", decoded_value.descriptorSet, "uint32_t");
-        FieldToSqlite(statements, memberInfo, 3, "firstBinding", decoded_value.firstBinding, "uint32_t");
-        FieldToSqlite(statements, memberInfo, 4, "bindingCount", decoded_value.bindingCount, "uint32_t");
-        FieldToSqlite(statements, memberInfo, 5, "resourceMask", VkSpirvResourceTypeFlagsEXT_t(), decoded_value.resourceMask, "VkSpirvResourceTypeFlagsEXT");
-        FieldToSqlite(statements, memberInfo, 6, "source", decoded_value.source, "VkDescriptorMappingSourceEXT");
-        FieldToSqlite(statements, memberInfo, 7, "sourceData", meta_struct.sourceData, "VkDescriptorMappingSourceDataEXT");
-        FieldToSqlite(statements, memberInfo, 8, "pNext", meta_struct.pNext);
-    }
-}
-
 void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkShaderDescriptorSetAndBindingMappingInfoEXT* data, std::string_view typeName)
 {
     const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);

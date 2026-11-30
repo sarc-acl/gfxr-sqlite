@@ -484,7 +484,7 @@ void FieldToSqlite(
             statements, memberInfo, 2, "pTexelBuffer", data->pTexelBuffer, "const VkTexelBufferDescriptorInfoEXT*"
         );
         UnionMemberToSqlite(
-            statements, memberInfo, 3, "pAddressRange", data->pAddressRange, "const VkDeviceAddressRangeKHR*"
+            statements, memberInfo, 3, "pAddressRange", data->pAddressRange, "const VkDeviceAddressRangeEXT*"
         );
         UnionMemberToSqlite(
             statements, memberInfo, 4, "pTensorARM", data->pTensorARM, "const VkTensorViewCreateInfoARM*"
@@ -496,11 +496,14 @@ void FieldToSqlite(
     }
 }
 
+// gfxr decodes only the member selected by source, and the plain uint32_t members have no wrapper,
+// so the parent passes source in to pick the member
 void FieldToSqlite(
     VulkanSqlitePreparedStatements& statements,
     const FieldInfo& fieldInfo,
     size_t fieldIndex,
     std::string_view fieldName,
+    VkDescriptorMappingSourceEXT source,
     const Decoded_VkDescriptorMappingSourceDataEXT* data,
     std::string_view typeName
 )
@@ -509,51 +512,147 @@ void FieldToSqlite(
     {
         const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
         FieldInfo memberInfo = { fieldInfo.eventId, structId, 0, 0 };
-        UnionMemberToSqlite(
-            statements,
-            memberInfo,
-            1,
-            "constantOffset",
-            data->constantOffset,
-            "VkDescriptorMappingSourceConstantOffsetEXT"
-        );
-        UnionMemberToSqlite(
-            statements, memberInfo, 2, "pushIndex", data->pushIndex, "VkDescriptorMappingSourcePushIndexEXT"
-        );
-        UnionMemberToSqlite(
-            statements, memberInfo, 3, "indirectIndex", data->indirectIndex, "VkDescriptorMappingSourceIndirectIndexEXT"
-        );
-        UnionMemberToSqlite(
-            statements,
-            memberInfo,
-            4,
-            "indirectIndexArray",
-            data->indirectIndexArray,
-            "VkDescriptorMappingSourceIndirectIndexArrayEXT"
-        );
-        UnionMemberToSqlite(
-            statements, memberInfo, 5, "heapData", data->heapData, "VkDescriptorMappingSourceHeapDataEXT"
-        );
-        UnionMemberToSqlite(
-            statements,
-            memberInfo,
-            6,
-            "indirectAddress",
-            data->indirectAddress,
-            "VkDescriptorMappingSourceIndirectAddressEXT"
-        );
-        UnionMemberToSqlite(
-            statements,
-            memberInfo,
-            7,
-            "shaderRecordIndex",
-            data->shaderRecordIndex,
-            "VkDescriptorMappingSourceShaderRecordIndexEXT"
-        );
+        const VkDescriptorMappingSourceDataEXT& decoded_value = *data->decoded_value;
+        switch (source)
+        {
+            case VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_CONSTANT_OFFSET_EXT:
+                UnionMemberToSqlite(
+                    statements,
+                    memberInfo,
+                    1,
+                    "constantOffset",
+                    data->constantOffset,
+                    "VkDescriptorMappingSourceConstantOffsetEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_PUSH_INDEX_EXT:
+                UnionMemberToSqlite(
+                    statements, memberInfo, 2, "pushIndex", data->pushIndex, "VkDescriptorMappingSourcePushIndexEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_EXT:
+                UnionMemberToSqlite(
+                    statements,
+                    memberInfo,
+                    3,
+                    "indirectIndex",
+                    data->indirectIndex,
+                    "VkDescriptorMappingSourceIndirectIndexEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT:
+                UnionMemberToSqlite(
+                    statements,
+                    memberInfo,
+                    4,
+                    "indirectIndexArray",
+                    data->indirectIndexArray,
+                    "VkDescriptorMappingSourceIndirectIndexArrayEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT:
+                UnionMemberToSqlite(
+                    statements, memberInfo, 5, "heapData", data->heapData, "VkDescriptorMappingSourceHeapDataEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_PUSH_DATA_EXT:
+                FieldToSqlite(statements, memberInfo, 6, "pushDataOffset", decoded_value.pushDataOffset, "uint32_t");
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT:
+                FieldToSqlite(
+                    statements, memberInfo, 7, "pushAddressOffset", decoded_value.pushAddressOffset, "uint32_t"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT:
+                UnionMemberToSqlite(
+                    statements,
+                    memberInfo,
+                    8,
+                    "indirectAddress",
+                    data->indirectAddress,
+                    "VkDescriptorMappingSourceIndirectAddressEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_SHADER_RECORD_INDEX_EXT:
+                UnionMemberToSqlite(
+                    statements,
+                    memberInfo,
+                    9,
+                    "shaderRecordIndex",
+                    data->shaderRecordIndex,
+                    "VkDescriptorMappingSourceShaderRecordIndexEXT"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_DATA_EXT:
+                FieldToSqlite(
+                    statements,
+                    memberInfo,
+                    10,
+                    "shaderRecordDataOffset",
+                    decoded_value.shaderRecordDataOffset,
+                    "uint32_t"
+                );
+                break;
+            case VK_DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT:
+                FieldToSqlite(
+                    statements,
+                    memberInfo,
+                    11,
+                    "shaderRecordAddressOffset",
+                    decoded_value.shaderRecordAddressOffset,
+                    "uint32_t"
+                );
+                break;
+            default:
+                // as gfxr, which decodes no member for an unknown source
+                break;
+        }
     }
     else
     {
         RecordNullMember(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    }
+}
+
+// Custom so that source can be passed to sourceData, otherwise as generated
+void FieldToSqlite(
+    VulkanSqlitePreparedStatements& statements,
+    const FieldInfo& fieldInfo,
+    size_t fieldIndex,
+    std::string_view fieldName,
+    const Decoded_VkDescriptorSetAndBindingMappingEXT* data,
+    std::string_view typeName
+)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        const VkDescriptorSetAndBindingMappingEXT& decoded_value = *data->decoded_value;
+        FieldInfo memberInfo = { fieldInfo.eventId, structId, 0, 0 };
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "descriptorSet", decoded_value.descriptorSet, "uint32_t");
+        FieldToSqlite(statements, memberInfo, 3, "firstBinding", decoded_value.firstBinding, "uint32_t");
+        FieldToSqlite(statements, memberInfo, 4, "bindingCount", decoded_value.bindingCount, "uint32_t");
+        FieldToSqlite(
+            statements,
+            memberInfo,
+            5,
+            "resourceMask",
+            VkSpirvResourceTypeFlagsEXT_t(),
+            decoded_value.resourceMask,
+            "VkSpirvResourceTypeFlagsEXT"
+        );
+        FieldToSqlite(statements, memberInfo, 6, "source", decoded_value.source, "VkDescriptorMappingSourceEXT");
+        FieldToSqlite(
+            statements,
+            memberInfo,
+            7,
+            "sourceData",
+            decoded_value.source,
+            data->sourceData,
+            "VkDescriptorMappingSourceDataEXT"
+        );
+        FieldToSqlite(statements, memberInfo, 8, "pNext", data->pNext);
     }
 }
 

@@ -397,7 +397,17 @@ void FieldToSqlite(
     const FieldInfo& fieldInfo,
     size_t fieldIndex,
     std::string_view fieldName,
+    VkDescriptorMappingSourceEXT source,
     const Decoded_VkDescriptorMappingSourceDataEXT* data,
+    std::string_view typeName
+);
+
+void FieldToSqlite(
+    VulkanSqlitePreparedStatements& statements,
+    const FieldInfo& fieldInfo,
+    size_t fieldIndex,
+    std::string_view fieldName,
+    const Decoded_VkDescriptorSetAndBindingMappingEXT* data,
     std::string_view typeName
 );
 
