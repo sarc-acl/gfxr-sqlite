@@ -77,6 +77,7 @@ class VulkanStructToSqliteHeaderGenerator(VulkanBaseGenerator):
             'VkPipelineCacheCreateInfo',
             'VkShaderModuleCreateInfo',
             'VkPipelineExecutableStatisticKHR',
+            'VkDescriptorSetAndBindingMappingEXT',
         }
 
     # Method override

@@ -6715,7 +6715,7 @@ int64_t VulkanSqlitePreparedStatements::InsertShaderObject(
     const uint32_t nextStage,
     const uint32_t codeType,
     const uint64_t codeSize,
-    const std::string_view entryPointName,
+    const std::optional<std::string_view> entryPointName,
     const uint64_t apiEventId
 )
 {
@@ -6733,9 +6733,7 @@ int64_t VulkanSqlitePreparedStatements::InsertShaderObject(
     GFXRECON_SQLITE_CHECK(db, sqlite3_bind_int64(statement, 6, static_cast<sqlite_int64>(nextStage)));
     GFXRECON_SQLITE_CHECK(db, sqlite3_bind_int64(statement, 7, static_cast<sqlite_int64>(codeType)));
     GFXRECON_SQLITE_CHECK(db, sqlite3_bind_int64(statement, 8, static_cast<sqlite_int64>(codeSize)));
-    GFXRECON_SQLITE_CHECK(
-        db, sqlite3_bind_text64(statement, 9, entryPointName.data(), entryPointName.size(), SQLITE_STATIC, SQLITE_UTF8)
-    );
+    GFXRECON_SQLITE_CHECK(db, BindOptText(statement, 9, entryPointName));
     GFXRECON_SQLITE_CHECK(db, sqlite3_bind_int64(statement, 10, static_cast<sqlite_int64>(apiEventId)));
     GFXRECON_SQLITE_CHECK_DONE(db, sqlite3_step(statement));
     return shaderObjectId;

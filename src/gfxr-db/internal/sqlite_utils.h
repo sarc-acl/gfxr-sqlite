@@ -29,6 +29,7 @@
 #include <optional>
 #include <ostream>
 #include <sstream>
+#include <string_view>
 #include <type_traits>
 #include <variant>
 
@@ -250,6 +251,18 @@ inline int BindOptInt64(sqlite3_stmt* statement, int index, std::optional<int64_
     if (value.has_value())
     {
         return sqlite3_bind_int64(statement, index, value.value());
+    }
+    else
+    {
+        return sqlite3_bind_null(statement, index);
+    }
+}
+
+inline int BindOptText(sqlite3_stmt* statement, int index, std::optional<std::string_view> value)
+{
+    if (value.has_value())
+    {
+        return sqlite3_bind_text64(statement, index, value->data(), value->size(), SQLITE_STATIC, SQLITE_UTF8);
     }
     else
     {

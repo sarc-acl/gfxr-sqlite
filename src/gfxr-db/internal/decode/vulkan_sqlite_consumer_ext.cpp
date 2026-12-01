@@ -2260,7 +2260,15 @@ void VulkanSqliteConsumerExt::Process_vkCreateShadersEXT(const ApiCallInfo& call
         auto nextStage = createInfo.decoded_value->nextStage;
         auto codeType = createInfo.decoded_value->codeType;
         auto codeSize = createInfo.decoded_value->codeSize;
-        auto entryPointName = createInfo.decoded_value->pName;
+        std::optional<std::string_view> entryPointName;
+        if (createInfo.decoded_value->pName != nullptr)
+        {
+            entryPointName = createInfo.decoded_value->pName;
+        }
+        else
+        {
+            LOG_CMD_WARNING("Shader object create info has no pName, setting entryPointName to NULL");
+        }
 
         auto shader = shaders[i];
         auto shaderObjectId = statements.InsertShaderObject(
@@ -3795,7 +3803,18 @@ void VulkanSqliteConsumerExt::ProcessPipelineShaderStageCreateInfo(
 
     auto flags = stage.decoded_value->flags;
     auto stageFlag = stage.decoded_value->stage;
-    auto entryPointName = stage.pName.GetPointer();
+    // not a default constructed string_view, its null data() would bind as NULL, and entryPointName is NOT NULL
+    std::string_view entryPointName = "";
+    if (stage.pName.GetPointer() != nullptr)
+    {
+        entryPointName = stage.pName.GetPointer();
+    }
+    else
+    {
+        GFXRECON_SQLITE_LOG_WARNING_AT(
+            this->block_index_, "Pipeline stage %zu has no pName, setting entryPointName to ''", stageIndex
+        );
+    }
     statements.InsertPipelineStage(
         pipelineId, stageIndex, flags, stageFlag, shaderModule, entryPointName, feedbackFlags, createDuration
     );
