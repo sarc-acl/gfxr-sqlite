@@ -189,17 +189,16 @@ class VulkanSqliteConsumerBase : public VulkanConsumer, public AnnotationHandler
     ) override;
 
     void Process_vkCmdPushDescriptorSetWithTemplateKHR(
-        const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate& args
+        const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplateKHR& args
     ) override;
 
-    // This pair is here because GFXR gives 2KHR the core args struct, and codegen would name
-    // args::CmdPushDescriptorSetWithTemplate2KHR instead.
+    // Hand-written to match the pair above.
     void Process_vkCmdPushDescriptorSetWithTemplate2(
         const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate2& args
     ) override;
 
     void Process_vkCmdPushDescriptorSetWithTemplate2KHR(
-        const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate2& args
+        const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate2KHR& args
     ) override;
 
     // gfxreconstruct's own VulkanConsumer doesn't declare a virtual for this command (blacklisted
