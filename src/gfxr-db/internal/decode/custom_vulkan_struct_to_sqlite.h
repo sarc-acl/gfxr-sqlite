@@ -558,7 +558,9 @@ void FieldToSqlite(
     std::string_view typeName
 )
 {
-    if (data)
+    // The decoder object always exists, so a NULL pointer is told apart by its attributes. A NULL
+    // array pointer still carries kIsArray and would otherwise be recorded as an empty array.
+    if (data && !data->IsNull())
     {
         const auto meta_struct = data->GetMetaStructPointer();
         const auto length = data->GetLength();
@@ -593,22 +595,29 @@ void FieldToSqlite(
     std::string_view typeName
 )
 {
-    if (data)
+    // A 2D decoder carries kIsArray2D, never kIsArray, so it is always an array of pointers to inner
+    // arrays. Each outer element is recorded as a nested array of its inner structs, or as NULL. The
+    // meta struct pointer is only allocated when the pointer is non-NULL and its data was captured.
+    if (data && !data->IsNull() && data->GetMetaStructPointer())
     {
         const auto meta_struct = data->GetMetaStructPointer();
         const auto length = data->GetLength();
-        if (data->IsArray())
+        const auto outerArrayId = RecordArray(statements, fieldInfo, fieldIndex, fieldName, typeName);
+        for (size_t i = 0; i < length; ++i)
         {
-            const auto currentArrayId = RecordArray(statements, fieldInfo, fieldIndex, fieldName, typeName);
-            for (size_t i = 0; i < length; ++i)
+            FieldInfo outerInfo = { fieldInfo.eventId, 0, outerArrayId, i };
+            if (meta_struct[i] == nullptr)
             {
-                FieldInfo memberInfo = { fieldInfo.eventId, 0, currentArrayId, i };
-                FieldToSqlite(statements, memberInfo, i, fieldName, meta_struct[i], typeName);
+                RecordNullMember(statements, outerInfo, i, fieldName, typeName);
+                continue;
             }
-        }
-        else if (length == 1)
-        {
-            FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, *meta_struct, typeName);
+            const auto innerArrayId = RecordArray(statements, outerInfo, i, fieldName, typeName);
+            const auto innerLength = data->GetInnerLength(i);
+            for (size_t j = 0; j < innerLength; ++j)
+            {
+                FieldInfo innerInfo = { fieldInfo.eventId, 0, innerArrayId, j };
+                FieldToSqlite(statements, innerInfo, j, fieldName, &meta_struct[i][j], typeName);
+            }
         }
     }
     else
