@@ -655,7 +655,7 @@ void VulkanSqliteConsumerBase::Process_vkCmdPushDescriptorSetWithTemplate(
 }
 
 void VulkanSqliteConsumerBase::Process_vkCmdPushDescriptorSetWithTemplateKHR(
-    const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate& args
+    const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplateKHR& args
 )
 {
     FieldInfo fieldInfo = { this->block_index_, 0, 0, 0 };
@@ -703,7 +703,7 @@ void VulkanSqliteConsumerBase::Process_vkCmdPushDescriptorSetWithTemplate2(
 }
 
 void VulkanSqliteConsumerBase::Process_vkCmdPushDescriptorSetWithTemplate2KHR(
-    const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate2& args
+    const ApiCallInfo& callInfo, args::CmdPushDescriptorSetWithTemplate2KHR& args
 )
 {
     FieldInfo fieldInfo = { this->block_index_, 0, 0, 0 };

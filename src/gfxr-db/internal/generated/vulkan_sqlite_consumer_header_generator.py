@@ -102,8 +102,7 @@ class VulkanSqliteConsumerHeaderGenerator(VulkanConsumerHeaderGenerator):
         # Add the following to the blacklist due to custom implementations in vulkan_sqlite_consumer_base
         # Custom implementations are needed due to generated code using uint64_t or void* for pData,
         # while actual code uses DescriptorUpdateTemplateDecoder* instead.
-        # The push template 2 commands are custom too, because GFXR gives 2KHR the core args struct,
-        # which codegen would name args::CmdPushDescriptorSetWithTemplate2KHR.
+        # The push template 2 commands are custom too, matching the hand-written pair above.
         self.APICALL_BLACKLIST.append('vkUpdateDescriptorSetWithTemplate')
         self.APICALL_BLACKLIST.append('vkUpdateDescriptorSetWithTemplateKHR')
         self.APICALL_BLACKLIST.append('vkCmdPushDescriptorSetWithTemplate')
