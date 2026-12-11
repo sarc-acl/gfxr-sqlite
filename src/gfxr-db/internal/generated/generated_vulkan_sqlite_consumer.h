@@ -2793,13 +2793,25 @@ class VulkanSqliteConsumer : public VulkanSqliteConsumerBase
         const ApiCallInfo&                          call_info,
         args::GetDynamicRenderingTilePropertiesQCOM& args) override;
 
+    virtual void Process_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(
+        const ApiCallInfo&                          call_info,
+        args::GetPhysicalDeviceCooperativeVectorPropertiesEXT& args) override;
+
     virtual void Process_vkGetPhysicalDeviceCooperativeVectorPropertiesNV(
         const ApiCallInfo&                          call_info,
         args::GetPhysicalDeviceCooperativeVectorPropertiesNV& args) override;
 
+    virtual void Process_vkConvertCooperativeVectorMatrixEXT(
+        const ApiCallInfo&                          call_info,
+        args::ConvertCooperativeVectorMatrixEXT&    args) override;
+
     virtual void Process_vkConvertCooperativeVectorMatrixNV(
         const ApiCallInfo&                          call_info,
         args::ConvertCooperativeVectorMatrixNV&     args) override;
+
+    virtual void Process_vkCmdConvertCooperativeVectorMatrixEXT(
+        const ApiCallInfo&                          call_info,
+        args::CmdConvertCooperativeVectorMatrixEXT& args) override;
 
     virtual void Process_vkCmdConvertCooperativeVectorMatrixNV(
         const ApiCallInfo&                          call_info,
