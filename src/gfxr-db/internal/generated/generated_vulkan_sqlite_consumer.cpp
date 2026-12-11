@@ -15693,6 +15693,22 @@ void VulkanSqliteConsumer::Process_vkGetDynamicRenderingTilePropertiesQCOM(
 
     statements.InsertApiEventReturns(this->block_index_, "VkResult", args.result);
 }
+void VulkanSqliteConsumer::Process_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(
+    const ApiCallInfo&                          call_info,
+    args::GetPhysicalDeviceCooperativeVectorPropertiesEXT& args)
+{
+    FieldInfo fieldInfo = {this->block_index_, 0, 0, 0};
+    const auto functionId = statements.InsertFunctionName("vkGetPhysicalDeviceCooperativeVectorPropertiesEXT");
+    statements.InsertApiEvent(this->block_index_, functionId, call_info.thread_id);
+
+    RecordField(
+        statements, fieldInfo, 1, "physicalDevice", "VkPhysicalDevice", args.physicalDevice);
+    FieldToSqlite(statements, fieldInfo, 2, "pPropertyCount", args.pPropertyCount, "uint32_t*");
+    FieldToSqlite(statements, fieldInfo, 3, "pProperties", &args.pProperties, "VkCooperativeVectorPropertiesEXT*");
+
+    statements.InsertApiEventReturns(this->block_index_, "VkResult", args.result);
+}
+
 void VulkanSqliteConsumer::Process_vkGetPhysicalDeviceCooperativeVectorPropertiesNV(
     const ApiCallInfo&                          call_info,
     args::GetPhysicalDeviceCooperativeVectorPropertiesNV& args)
@@ -15704,7 +15720,22 @@ void VulkanSqliteConsumer::Process_vkGetPhysicalDeviceCooperativeVectorPropertie
     RecordField(
         statements, fieldInfo, 1, "physicalDevice", "VkPhysicalDevice", args.physicalDevice);
     FieldToSqlite(statements, fieldInfo, 2, "pPropertyCount", args.pPropertyCount, "uint32_t*");
-    FieldToSqlite(statements, fieldInfo, 3, "pProperties", &args.pProperties, "VkCooperativeVectorPropertiesNV*");
+    FieldToSqlite(statements, fieldInfo, 3, "pProperties", &args.pProperties, "VkCooperativeVectorPropertiesEXT*");
+
+    statements.InsertApiEventReturns(this->block_index_, "VkResult", args.result);
+}
+
+void VulkanSqliteConsumer::Process_vkConvertCooperativeVectorMatrixEXT(
+    const ApiCallInfo&                          call_info,
+    args::ConvertCooperativeVectorMatrixEXT&    args)
+{
+    FieldInfo fieldInfo = {this->block_index_, 0, 0, 0};
+    const auto functionId = statements.InsertFunctionName("vkConvertCooperativeVectorMatrixEXT");
+    statements.InsertApiEvent(this->block_index_, functionId, call_info.thread_id);
+
+    RecordField(
+        statements, fieldInfo, 1, "device", "VkDevice", args.device);
+    FieldToSqlite(statements, fieldInfo, 2, "pInfo", &args.pInfo, "const VkConvertCooperativeVectorMatrixInfoEXT*");
 
     statements.InsertApiEventReturns(this->block_index_, "VkResult", args.result);
 }
@@ -15719,9 +15750,27 @@ void VulkanSqliteConsumer::Process_vkConvertCooperativeVectorMatrixNV(
 
     RecordField(
         statements, fieldInfo, 1, "device", "VkDevice", args.device);
-    FieldToSqlite(statements, fieldInfo, 2, "pInfo", &args.pInfo, "const VkConvertCooperativeVectorMatrixInfoNV*");
+    FieldToSqlite(statements, fieldInfo, 2, "pInfo", &args.pInfo, "const VkConvertCooperativeVectorMatrixInfoEXT*");
 
     statements.InsertApiEventReturns(this->block_index_, "VkResult", args.result);
+}
+
+void VulkanSqliteConsumer::Process_vkCmdConvertCooperativeVectorMatrixEXT(
+    const ApiCallInfo&                          call_info,
+    args::CmdConvertCooperativeVectorMatrixEXT& args)
+{
+    FieldInfo fieldInfo = {this->block_index_, 0, 0, 0};
+    const auto functionId = statements.InsertFunctionName("vkCmdConvertCooperativeVectorMatrixEXT");
+    statements.InsertApiEvent(this->block_index_, functionId, call_info.thread_id);
+
+    RecordField(
+        statements, fieldInfo, 1, "commandBuffer", "VkCommandBuffer", args.commandBuffer);
+    RecordField(
+        statements, fieldInfo, 2, "infoCount", "uint32_t", args.infoCount);
+    FieldToSqlite(statements, fieldInfo, 3, "pInfos", &args.pInfos, "const VkConvertCooperativeVectorMatrixInfoEXT*");
+
+    statements.InsertApiEventReturns(this->block_index_, "void", "void");
+    UpdateCommandBufferCommands(call_info, args.commandBuffer);
 }
 
 void VulkanSqliteConsumer::Process_vkCmdConvertCooperativeVectorMatrixNV(
@@ -15736,7 +15785,7 @@ void VulkanSqliteConsumer::Process_vkCmdConvertCooperativeVectorMatrixNV(
         statements, fieldInfo, 1, "commandBuffer", "VkCommandBuffer", args.commandBuffer);
     RecordField(
         statements, fieldInfo, 2, "infoCount", "uint32_t", args.infoCount);
-    FieldToSqlite(statements, fieldInfo, 3, "pInfos", &args.pInfos, "const VkConvertCooperativeVectorMatrixInfoNV*");
+    FieldToSqlite(statements, fieldInfo, 3, "pInfos", &args.pInfos, "const VkConvertCooperativeVectorMatrixInfoEXT*");
 
     statements.InsertApiEventReturns(this->block_index_, "void", "void");
     UpdateCommandBufferCommands(call_info, args.commandBuffer);

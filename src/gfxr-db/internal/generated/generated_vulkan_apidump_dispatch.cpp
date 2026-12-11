@@ -5492,26 +5492,48 @@ void ApiDump_vkGetDynamicRenderingTilePropertiesQCOM(ApiDumpContext& ctx, const 
     ctx.EnumValue(call.ReturnValue(), EnumFromString_VkResult);
 }
 
+void ApiDump_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(ApiDumpContext& ctx, const ApiDumpCall& call)
+{
+    ctx.VulkanHandleValue(call.Arg("physicalDevice"), VK_OBJECT_TYPE_PHYSICAL_DEVICE);
+    ctx.UInt32Ptr(call.Arg("pPropertyCount"));
+    StructArrayFromApiDump<VkCooperativeVectorPropertiesEXT>(ctx, call.Arg("pProperties"), ctx.Length(call.Arg("pPropertyCount")));
+    ctx.EnumValue(call.ReturnValue(), EnumFromString_VkResult);
+}
+
 void ApiDump_vkGetPhysicalDeviceCooperativeVectorPropertiesNV(ApiDumpContext& ctx, const ApiDumpCall& call)
 {
     ctx.VulkanHandleValue(call.Arg("physicalDevice"), VK_OBJECT_TYPE_PHYSICAL_DEVICE);
     ctx.UInt32Ptr(call.Arg("pPropertyCount"));
-    StructArrayFromApiDump<VkCooperativeVectorPropertiesNV>(ctx, call.Arg("pProperties"), ctx.Length(call.Arg("pPropertyCount")));
+    StructArrayFromApiDump<VkCooperativeVectorPropertiesEXT>(ctx, call.Arg("pProperties"), ctx.Length(call.Arg("pPropertyCount")));
+    ctx.EnumValue(call.ReturnValue(), EnumFromString_VkResult);
+}
+
+void ApiDump_vkConvertCooperativeVectorMatrixEXT(ApiDumpContext& ctx, const ApiDumpCall& call)
+{
+    ctx.VulkanHandleValue(call.Arg("device"), VK_OBJECT_TYPE_DEVICE);
+    StructPtrFromApiDump<VkConvertCooperativeVectorMatrixInfoEXT>(ctx, call.Arg("pInfo"));
     ctx.EnumValue(call.ReturnValue(), EnumFromString_VkResult);
 }
 
 void ApiDump_vkConvertCooperativeVectorMatrixNV(ApiDumpContext& ctx, const ApiDumpCall& call)
 {
     ctx.VulkanHandleValue(call.Arg("device"), VK_OBJECT_TYPE_DEVICE);
-    StructPtrFromApiDump<VkConvertCooperativeVectorMatrixInfoNV>(ctx, call.Arg("pInfo"));
+    StructPtrFromApiDump<VkConvertCooperativeVectorMatrixInfoEXT>(ctx, call.Arg("pInfo"));
     ctx.EnumValue(call.ReturnValue(), EnumFromString_VkResult);
+}
+
+void ApiDump_vkCmdConvertCooperativeVectorMatrixEXT(ApiDumpContext& ctx, const ApiDumpCall& call)
+{
+    ctx.VulkanHandleValue(call.Arg("commandBuffer"), VK_OBJECT_TYPE_COMMAND_BUFFER);
+    ctx.UInt32Value(call.Arg("infoCount"));
+    StructArrayFromApiDump<VkConvertCooperativeVectorMatrixInfoEXT>(ctx, call.Arg("pInfos"), ctx.Length(call.Arg("infoCount")));
 }
 
 void ApiDump_vkCmdConvertCooperativeVectorMatrixNV(ApiDumpContext& ctx, const ApiDumpCall& call)
 {
     ctx.VulkanHandleValue(call.Arg("commandBuffer"), VK_OBJECT_TYPE_COMMAND_BUFFER);
     ctx.UInt32Value(call.Arg("infoCount"));
-    StructArrayFromApiDump<VkConvertCooperativeVectorMatrixInfoNV>(ctx, call.Arg("pInfos"), ctx.Length(call.Arg("infoCount")));
+    StructArrayFromApiDump<VkConvertCooperativeVectorMatrixInfoEXT>(ctx, call.Arg("pInfos"), ctx.Length(call.Arg("infoCount")));
 }
 
 void ApiDump_vkSetLatencySleepModeNV(ApiDumpContext& ctx, const ApiDumpCall& call)
@@ -6750,8 +6772,11 @@ const ApiDumpCommandTable& GetApiDumpCommandTable()
         { "vkCmdSetDepthClampRangeEXT", { format::ApiCallId::ApiCall_vkCmdSetDepthClampRangeEXT, ApiDump_vkCmdSetDepthClampRangeEXT } },
         { "vkGetFramebufferTilePropertiesQCOM", { format::ApiCallId::ApiCall_vkGetFramebufferTilePropertiesQCOM, ApiDump_vkGetFramebufferTilePropertiesQCOM } },
         { "vkGetDynamicRenderingTilePropertiesQCOM", { format::ApiCallId::ApiCall_vkGetDynamicRenderingTilePropertiesQCOM, ApiDump_vkGetDynamicRenderingTilePropertiesQCOM } },
+        { "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT", { format::ApiCallId::ApiCall_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT, ApiDump_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT } },
         { "vkGetPhysicalDeviceCooperativeVectorPropertiesNV", { format::ApiCallId::ApiCall_vkGetPhysicalDeviceCooperativeVectorPropertiesNV, ApiDump_vkGetPhysicalDeviceCooperativeVectorPropertiesNV } },
+        { "vkConvertCooperativeVectorMatrixEXT", { format::ApiCallId::ApiCall_vkConvertCooperativeVectorMatrixEXT, ApiDump_vkConvertCooperativeVectorMatrixEXT } },
         { "vkConvertCooperativeVectorMatrixNV", { format::ApiCallId::ApiCall_vkConvertCooperativeVectorMatrixNV, ApiDump_vkConvertCooperativeVectorMatrixNV } },
+        { "vkCmdConvertCooperativeVectorMatrixEXT", { format::ApiCallId::ApiCall_vkCmdConvertCooperativeVectorMatrixEXT, ApiDump_vkCmdConvertCooperativeVectorMatrixEXT } },
         { "vkCmdConvertCooperativeVectorMatrixNV", { format::ApiCallId::ApiCall_vkCmdConvertCooperativeVectorMatrixNV, ApiDump_vkCmdConvertCooperativeVectorMatrixNV } },
         { "vkSetLatencySleepModeNV", { format::ApiCallId::ApiCall_vkSetLatencySleepModeNV, ApiDump_vkSetLatencySleepModeNV } },
         { "vkLatencySleepNV", { format::ApiCallId::ApiCall_vkLatencySleepNV, ApiDump_vkLatencySleepNV } },

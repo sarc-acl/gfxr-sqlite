@@ -121,7 +121,7 @@ bool EnumFromString_VkCompositeAlphaFlagBitsKHR(std::string_view name, VkComposi
 bool EnumFromString_VkConditionalRenderingFlagBitsEXT(std::string_view name, VkConditionalRenderingFlagBitsEXT& out);
 bool EnumFromString_VkConservativeRasterizationModeEXT(std::string_view name, VkConservativeRasterizationModeEXT& out);
 bool EnumFromString_VkCooperativeMatrixFlagBitsEXT(std::string_view name, VkCooperativeMatrixFlagBitsEXT& out);
-bool EnumFromString_VkCooperativeVectorMatrixLayoutNV(std::string_view name, VkCooperativeVectorMatrixLayoutNV& out);
+bool EnumFromString_VkCooperativeVectorMatrixLayoutEXT(std::string_view name, VkCooperativeVectorMatrixLayoutEXT& out);
 bool EnumFromString_VkCopyAccelerationStructureModeKHR(std::string_view name, VkCopyAccelerationStructureModeKHR& out);
 bool EnumFromString_VkCopyMicromapModeEXT(std::string_view name, VkCopyMicromapModeEXT& out);
 bool EnumFromString_VkCoverageModulationModeNV(std::string_view name, VkCoverageModulationModeNV& out);
