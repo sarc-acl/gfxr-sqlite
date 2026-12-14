@@ -656,6 +656,7 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR)); sqlite3_bind_text(stmt, 2, "VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "BOTTOM LEVEL", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR)); sqlite3_bind_text(stmt, 2, "VK_ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "GENERIC", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR)); sqlite3_bind_text(stmt, 2, "VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "OPACITY MICROMAP", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_ACCELERATION_STRUCTURE_TYPE_MID_LEVEL_AMDX)); sqlite3_bind_text(stmt, 2, "VK_ACCELERATION_STRUCTURE_TYPE_MID_LEVEL_AMDX", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "MID LEVEL", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_finalize(stmt);
     }
 
@@ -1265,8 +1266,6 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_UINT32_KHR)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_UINT32_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "UINT32", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_UINT64_KHR)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_UINT64_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "UINT64", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_BFLOAT16_KHR)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_BFLOAT16_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "BFLOAT16", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_SINT8_PACKED_NV)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_SINT8_PACKED_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "SINT8 PACKED", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_UINT8_PACKED_NV)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_UINT8_PACKED_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "UINT8 PACKED", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "FLOAT8 E4M3", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "FLOAT8 E5M2", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "FLOAT6 E2M3", -1, SQLITE_STATIC); sqlite3_step(stmt);
@@ -1274,6 +1273,8 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "FLOAT4 E2M1", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "FLOAT8 UNSIGNED E8M0", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_MXINT8_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_MXINT8_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "MXINT8", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_SINT8_PACKED_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_SINT8_PACKED_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "SINT8 PACKED", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COMPONENT_TYPE_UINT8_PACKED_EXT)); sqlite3_bind_text(stmt, 2, "VK_COMPONENT_TYPE_UINT8_PACKED_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "UINT8 PACKED", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_finalize(stmt);
     }
 
@@ -1318,15 +1319,15 @@ void RecordEnums(sqlite3* db)
         sqlite3_finalize(stmt);
     }
 
-    CreateEnumTable(db, "VkCooperativeVectorMatrixLayoutNV");
+    CreateEnumTable(db, "VkCooperativeVectorMatrixLayoutEXT");
     {
         sqlite3_stmt* stmt = nullptr;
-        sqlite3_prepare_v3(db, "INSERT INTO VkCooperativeVectorMatrixLayoutNV VALUES (?, ?, ?);", -1, 0, &stmt, nullptr);
+        sqlite3_prepare_v3(db, "INSERT INTO VkCooperativeVectorMatrixLayoutEXT VALUES (?, ?, ?);", -1, 0, &stmt, nullptr);
 
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "ROW MAJOR", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "COLUMN MAJOR", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "INFERENCING OPTIMAL", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "TRAINING OPTIMAL", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "ROW MAJOR", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "COLUMN MAJOR", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "INFERENCING OPTIMAL", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT)); sqlite3_bind_text(stmt, 2, "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "TRAINING OPTIMAL", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_finalize(stmt);
     }
 
@@ -2186,6 +2187,7 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_D3D12_FENCE_BIT)); sqlite3_bind_text(stmt, 2, "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_D3D12_FENCE_BIT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "D3D12 FENCE", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT)); sqlite3_bind_text(stmt, 2, "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "SYNC FD", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_ZIRCON_EVENT_BIT_FUCHSIA)); sqlite3_bind_text(stmt, 2, "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_ZIRCON_EVENT_BIT_FUCHSIA", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "ZIRCON EVENT", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_DRM_SYNCOBJ_BIT_EXT)); sqlite3_bind_text(stmt, 2, "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_DRM_SYNCOBJ_BIT_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "DRM SYNCOBJ", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_finalize(stmt);
     }
 
@@ -4012,6 +4014,7 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "RAY TRACING OPACITY MICROMAP", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "OPACITY MICROMAP DISALLOW MIXED SPECIAL INDEX", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "64 BIT INDEXING", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_BIT_AMDX)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_BIT_AMDX", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "RAY TRACING ALLOW MULTI LEVEL ACCELERATION STRUCTURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_finalize(stmt);
     }
 
@@ -4174,10 +4177,10 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "MICROMAP BUILD", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "CLUSTER CULLING SHADER", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "OPTICAL FLOW", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "CONVERT COOPERATIVE VECTOR MATRIX", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "DATA GRAPH", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "COPY INDIRECT", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "MEMORY DECOMPRESSION", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT)); sqlite3_bind_text(stmt, 2, "VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "CONVERT COOPERATIVE VECTOR MATRIX", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_finalize(stmt);
     }
 
@@ -5882,9 +5885,6 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE RAY TRACING INVOCATION REORDER FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE RAY TRACING INVOCATION REORDER PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE COOPERATIVE VECTOR FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE COOPERATIVE VECTOR PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "COOPERATIVE VECTOR PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
-        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "CONVERT COOPERATIVE VECTOR MATRIX INFO", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE EXTENDED SPARSE ADDRESS SPACE FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE EXTENDED SPARSE ADDRESS SPACE PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE MUTABLE DESCRIPTOR TYPE FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
@@ -6146,6 +6146,7 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE SHADER UNIFORM BUFFER UNSIZED ARRAY FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "COMPUTE OCCUPANCY PRIORITY PARAMETERS", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE COMPUTE OCCUPANCY PRIORITY FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE MULTI LEVEL ACCELERATION STRUCTURE FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE PIPELINE LIBRARY GROUP HANDLES FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE MAINTENANCE 11 FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "QUEUE FAMILY OPTIMAL IMAGE TRANSFER GRANULARITY PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
@@ -6169,6 +6170,7 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "DATA GRAPH PIPELINE NEURAL STATISTICS CREATE INFO", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "DATA GRAPH PIPELINE SESSION NEURAL STATISTICS CREATE INFO", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE DATA GRAPH NEURAL ACCELERATOR STATISTICS FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE EXTERNAL SEMAPHORE DRM SYNCOBJ FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE PRIMITIVE RESTART INDEX FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE VERTEX ADDRESS BINDING UNRESTRICTED FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE MAINTENANCE 12 FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
@@ -6176,11 +6178,18 @@ void RecordEnums(sqlite3* db)
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE IMAGE TILING CONTROL FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "IMAGE TILING CONTROL CREATE INFO", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE COOPERATIVE MATRIX DECODE VECTOR FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE COOPERATIVE VECTOR FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE COOPERATIVE VECTOR PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "COOPERATIVE VECTOR PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "CONVERT COOPERATIVE VECTOR MATRIX INFO", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE SHADER EARLY AND LATE FRAGMENT TESTS FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE PRIVATE DATA BASE HANDLE FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE INFO PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE BUFFER DEVICE ADDRESS ALLOCATION ALIGNMENT FEATURES VALVE", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE BUFFER DEVICE ADDRESS ALLOCATION ALIGNMENT PROPERTIES VALVE", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "BUFFER DEVICE ADDRESS ALIGNMENT ALLOCATE INFO VALVE", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE YCBCR IMAGE MIPMAPS FEATURES", -1, SQLITE_STATIC); sqlite3_step(stmt);
+        sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "YCBCR IMAGE MIPMAPS IMAGE FORMAT PROPERTIES", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "PHYSICAL DEVICE HDR SMPTE ST 209450 FEATURES GOOGLE", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "HDR SMPTE ST 209450 GOOGLE", -1, SQLITE_STATIC); sqlite3_step(stmt);
         sqlite3_reset(stmt); sqlite3_bind_int64(stmt, 1, static_cast<sqlite3_int64>(VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE)); sqlite3_bind_text(stmt, 2, "VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE", -1, SQLITE_STATIC); sqlite3_bind_text(stmt, 3, "SURFACE CAPABILITIES HDR SMPTE ST 209450 GOOGLE", -1, SQLITE_STATIC); sqlite3_step(stmt);
@@ -8089,6 +8098,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkAccelerationStructureTypeKHR", "VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR");
             break;
+        case VK_ACCELERATION_STRUCTURE_TYPE_MID_LEVEL_AMDX:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkAccelerationStructureTypeKHR", "VK_ACCELERATION_STRUCTURE_TYPE_MID_LEVEL_AMDX");
+            break;
         default:
             RecordFieldAsHexFixedWidth<VkAccelerationStructureTypeKHR>(statements, fieldInfo, fieldIndex, fieldName, "VkAccelerationStructureTypeKHR", value);
             break;
@@ -9411,12 +9423,6 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_COMPONENT_TYPE_BFLOAT16_KHR:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_BFLOAT16_KHR");
             break;
-        case VK_COMPONENT_TYPE_SINT8_PACKED_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_SINT8_PACKED_NV");
-            break;
-        case VK_COMPONENT_TYPE_UINT8_PACKED_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_UINT8_PACKED_NV");
-            break;
         case VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT");
             break;
@@ -9437,6 +9443,12 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
             break;
         case VK_COMPONENT_TYPE_MXINT8_EXT:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_MXINT8_EXT");
+            break;
+        case VK_COMPONENT_TYPE_SINT8_PACKED_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_SINT8_PACKED_EXT");
+            break;
+        case VK_COMPONENT_TYPE_UINT8_PACKED_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", "VK_COMPONENT_TYPE_UINT8_PACKED_EXT");
             break;
         default:
             RecordFieldAsHexFixedWidth<VkComponentTypeKHR>(statements, fieldInfo, fieldIndex, fieldName, "VkComponentTypeKHR", value);
@@ -9507,23 +9519,23 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
     }
 }
 
-void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &fieldInfo, size_t fieldIndex, std::string_view fieldName, const VkCooperativeVectorMatrixLayoutNV& value, std::string_view typeName)
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &fieldInfo, size_t fieldIndex, std::string_view fieldName, const VkCooperativeVectorMatrixLayoutEXT& value, std::string_view typeName)
 {
     switch (value) {
-        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutNV", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV");
+        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutEXT", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT");
             break;
-        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutNV", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV");
+        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutEXT", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT");
             break;
-        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutNV", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV");
+        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutEXT", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT");
             break;
-        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutNV", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV");
+        case VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutEXT", "VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT");
             break;
         default:
-            RecordFieldAsHexFixedWidth<VkCooperativeVectorMatrixLayoutNV>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutNV", value);
+            RecordFieldAsHexFixedWidth<VkCooperativeVectorMatrixLayoutEXT>(statements, fieldInfo, fieldIndex, fieldName, "VkCooperativeVectorMatrixLayoutEXT", value);
             break;
     }
 }
@@ -11203,6 +11215,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
             break;
         case VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_ZIRCON_EVENT_BIT_FUCHSIA:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkExternalSemaphoreHandleTypeFlagBits", "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_ZIRCON_EVENT_BIT_FUCHSIA");
+            break;
+        case VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_DRM_SYNCOBJ_BIT_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkExternalSemaphoreHandleTypeFlagBits", "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_DRM_SYNCOBJ_BIT_EXT");
             break;
         default:
             RecordFieldAsHexFixedWidth<VkExternalSemaphoreHandleTypeFlagBits>(statements, fieldInfo, fieldIndex, fieldName, "VkExternalSemaphoreHandleTypeFlagBits", value);
@@ -15267,6 +15282,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineCreateFlagBits2", "VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT");
             break;
+        case VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_BIT_AMDX:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineCreateFlagBits2", "VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_BIT_AMDX");
+            break;
         default:
             RecordFieldAsHexFixedWidth<VkPipelineCreateFlagBits2>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineCreateFlagBits2", value);
             break;
@@ -15618,9 +15636,6 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineStageFlagBits2", "VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV");
             break;
-        case VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineStageFlagBits2", "VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV");
-            break;
         case VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineStageFlagBits2", "VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM");
             break;
@@ -15629,6 +15644,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
             break;
         case VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineStageFlagBits2", "VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT");
+            break;
+        case VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineStageFlagBits2", "VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT");
             break;
         default:
             RecordFieldAsHexFixedWidth<VkPipelineStageFlagBits2>(statements, fieldInfo, fieldIndex, fieldName, "VkPipelineStageFlagBits2", value);
@@ -19928,15 +19946,6 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV");
             break;
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV");
-            break;
-        case VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV");
-            break;
-        case VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV:
-            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV");
-            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV");
             break;
@@ -20720,6 +20729,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV");
             break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX");
+            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR");
             break;
@@ -20789,6 +20801,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM");
             break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT");
+            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT");
             break;
@@ -20810,6 +20825,21 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV");
             break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT");
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT");
+            break;
+        case VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT");
+            break;
+        case VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT");
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT");
+            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV");
             break;
@@ -20824,6 +20854,12 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
             break;
         case VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE");
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV");
+            break;
+        case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
+            RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV");
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE");

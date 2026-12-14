@@ -360,8 +360,8 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
     case VK_STRUCTURE_TYPE_CONDITIONAL_RENDERING_BEGIN_INFO_EXT:
         StructPtrFromApiDump<VkConditionalRenderingBeginInfoEXT>(ctx, value);
         break;
-    case VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV:
-        StructPtrFromApiDump<VkConvertCooperativeVectorMatrixInfoNV>(ctx, value);
+    case VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT:
+        StructPtrFromApiDump<VkConvertCooperativeVectorMatrixInfoEXT>(ctx, value);
         break;
     case VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV:
         StructPtrFromApiDump<VkCooperativeMatrixFlexibleDimensionsPropertiesNV>(ctx, value);
@@ -375,8 +375,8 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
     case VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_NV:
         StructPtrFromApiDump<VkCooperativeMatrixPropertiesNV>(ctx, value);
         break;
-    case VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV:
-        StructPtrFromApiDump<VkCooperativeVectorPropertiesNV>(ctx, value);
+    case VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT:
+        StructPtrFromApiDump<VkCooperativeVectorPropertiesEXT>(ctx, value);
         break;
     case VK_STRUCTURE_TYPE_COPY_ACCELERATION_STRUCTURE_INFO_KHR:
         StructPtrFromApiDump<VkCopyAccelerationStructureInfoKHR>(ctx, value);
@@ -1464,11 +1464,14 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV:
         StructPtrFromApiDump<VkPhysicalDeviceCooperativeMatrixPropertiesNV>(ctx, value);
         break;
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT:
+        StructPtrFromApiDump<VkPhysicalDeviceCooperativeVectorFeaturesEXT>(ctx, value);
+        break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV:
         StructPtrFromApiDump<VkPhysicalDeviceCooperativeVectorFeaturesNV>(ctx, value);
         break;
-    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV:
-        StructPtrFromApiDump<VkPhysicalDeviceCooperativeVectorPropertiesNV>(ctx, value);
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT:
+        StructPtrFromApiDump<VkPhysicalDeviceCooperativeVectorPropertiesEXT>(ctx, value);
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR:
         StructPtrFromApiDump<VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR>(ctx, value);
@@ -1661,6 +1664,9 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV:
         StructPtrFromApiDump<VkPhysicalDeviceExternalMemoryRDMAFeaturesNV>(ctx, value);
+        break;
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT:
+        StructPtrFromApiDump<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT>(ctx, value);
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO:
         StructPtrFromApiDump<VkPhysicalDeviceExternalSemaphoreInfo>(ctx, value);
@@ -1970,6 +1976,9 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT:
         StructPtrFromApiDump<VkPhysicalDeviceMultiDrawPropertiesEXT>(ctx, value);
+        break;
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX:
+        StructPtrFromApiDump<VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX>(ctx, value);
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT:
         StructPtrFromApiDump<VkPhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT>(ctx, value);
@@ -2304,6 +2313,9 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD:
         StructPtrFromApiDump<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD>(ctx, value);
         break;
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT:
+        StructPtrFromApiDump<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT>(ctx, value);
+        break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES:
         StructPtrFromApiDump<VkPhysicalDeviceShaderExpectAssumeFeatures>(ctx, value);
         break;
@@ -2588,6 +2600,9 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT:
         StructPtrFromApiDump<VkPhysicalDeviceYcbcrImageArraysFeaturesEXT>(ctx, value);
+        break;
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV:
+        StructPtrFromApiDump<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV>(ctx, value);
         break;
     case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT:
         StructPtrFromApiDump<VkPhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT>(ctx, value);
@@ -3554,6 +3569,9 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
         break;
     case VK_STRUCTURE_TYPE_XLIB_SURFACE_CREATE_INFO_KHR:
         StructPtrFromApiDump<VkXlibSurfaceCreateInfoKHR>(ctx, value);
+        break;
+    case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
+        StructPtrFromApiDump<VkYcbcrImageMipmapsImageFormatPropertiesNV>(ctx, value);
         break;
     default:
         ++ctx.MutableStats().unknown_structure_types;

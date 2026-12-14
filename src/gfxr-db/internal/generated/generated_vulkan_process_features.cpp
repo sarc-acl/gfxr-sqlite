@@ -2708,6 +2708,15 @@ void VulkanSqliteConsumerExt::ProcessVkDeviceCreateInfoPNext(
                 // clang-format on
                 break;
             }
+            case gfxrecon::util::GetSType<VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX>():
+            {
+                // clang-format off
+                const auto* pFeatures = reinterpret_cast<const Decoded_VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX*>(header)->decoded_value;
+                if (pFeatures == nullptr) { break; }
+                if(pFeatures->multiLevelAccelerationStructure) { enabledFeatureNames.emplace_back("multiLevelAccelerationStructure"); }
+                // clang-format on
+                break;
+            }
             case gfxrecon::util::GetSType<VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT>():
             {
                 // clang-format off
@@ -2781,6 +2790,15 @@ void VulkanSqliteConsumerExt::ProcessVkDeviceCreateInfoPNext(
                 // clang-format on
                 break;
             }
+            case gfxrecon::util::GetSType<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT>():
+            {
+                // clang-format off
+                const auto* pFeatures = reinterpret_cast<const Decoded_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(header)->decoded_value;
+                if (pFeatures == nullptr) { break; }
+                if(pFeatures->externalSemaphoreDrmSyncobj) { enabledFeatureNames.emplace_back("externalSemaphoreDrmSyncobj"); }
+                // clang-format on
+                break;
+            }
             case gfxrecon::util::GetSType<VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT>():
             {
                 // clang-format off
@@ -2817,6 +2835,26 @@ void VulkanSqliteConsumerExt::ProcessVkDeviceCreateInfoPNext(
                 // clang-format on
                 break;
             }
+            case gfxrecon::util::GetSType<VkPhysicalDeviceCooperativeVectorFeaturesEXT>():
+            {
+                // clang-format off
+                const auto* pFeatures = reinterpret_cast<const Decoded_VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(header)->decoded_value;
+                if (pFeatures == nullptr) { break; }
+                if(pFeatures->cooperativeVector) { enabledFeatureNames.emplace_back("cooperativeVector"); }
+                if(pFeatures->cooperativeVectorTraining) { enabledFeatureNames.emplace_back("cooperativeVectorTraining"); }
+                if(pFeatures->cooperativeVectorRobustBufferAccess) { enabledFeatureNames.emplace_back("cooperativeVectorRobustBufferAccess"); }
+                // clang-format on
+                break;
+            }
+            case gfxrecon::util::GetSType<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT>():
+            {
+                // clang-format off
+                const auto* pFeatures = reinterpret_cast<const Decoded_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(header)->decoded_value;
+                if (pFeatures == nullptr) { break; }
+                if(pFeatures->shaderEarlyAndLateFragmentTests) { enabledFeatureNames.emplace_back("shaderEarlyAndLateFragmentTests"); }
+                // clang-format on
+                break;
+            }
             case gfxrecon::util::GetSType<VkPhysicalDevicePrivateDataBaseHandleFeaturesNV>():
             {
                 // clang-format off
@@ -2832,6 +2870,15 @@ void VulkanSqliteConsumerExt::ProcessVkDeviceCreateInfoPNext(
                 const auto* pFeatures = reinterpret_cast<const Decoded_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE*>(header)->decoded_value;
                 if (pFeatures == nullptr) { break; }
                 if(pFeatures->bufferDeviceAddressAllocationAlignment) { enabledFeatureNames.emplace_back("bufferDeviceAddressAllocationAlignment"); }
+                // clang-format on
+                break;
+            }
+            case gfxrecon::util::GetSType<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV>():
+            {
+                // clang-format off
+                const auto* pFeatures = reinterpret_cast<const Decoded_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(header)->decoded_value;
+                if (pFeatures == nullptr) { break; }
+                if(pFeatures->ycbcrImageMipmaps) { enabledFeatureNames.emplace_back("ycbcrImageMipmaps"); }
                 // clang-format on
                 break;
             }

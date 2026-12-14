@@ -19096,13 +19096,13 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     }
 }
 
-void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceCooperativeVectorPropertiesNV* data, std::string_view typeName)
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceCooperativeVectorPropertiesEXT* data, std::string_view typeName)
 {
     const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
     if (data && data->decoded_value)
     {
-        [[maybe_unused]] const VkPhysicalDeviceCooperativeVectorPropertiesNV& decoded_value = *data->decoded_value;
-        [[maybe_unused]] const Decoded_VkPhysicalDeviceCooperativeVectorPropertiesNV& meta_struct = *data;
+        [[maybe_unused]] const VkPhysicalDeviceCooperativeVectorPropertiesEXT& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkPhysicalDeviceCooperativeVectorPropertiesEXT& meta_struct = *data;
         FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
         FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
         FieldToSqlite(statements, memberInfo, 2, "cooperativeVectorSupportedStages", VkShaderStageFlags_t(), decoded_value.cooperativeVectorSupportedStages, "VkShaderStageFlags");
@@ -19128,13 +19128,13 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     }
 }
 
-void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkCooperativeVectorPropertiesNV* data, std::string_view typeName)
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkCooperativeVectorPropertiesEXT* data, std::string_view typeName)
 {
     const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
     if (data && data->decoded_value)
     {
-        [[maybe_unused]] const VkCooperativeVectorPropertiesNV& decoded_value = *data->decoded_value;
-        [[maybe_unused]] const Decoded_VkCooperativeVectorPropertiesNV& meta_struct = *data;
+        [[maybe_unused]] const VkCooperativeVectorPropertiesEXT& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkCooperativeVectorPropertiesEXT& meta_struct = *data;
         FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
         FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
         FieldToSqlite(statements, memberInfo, 2, "inputType", decoded_value.inputType, "VkComponentTypeKHR");
@@ -19147,13 +19147,13 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     }
 }
 
-void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkConvertCooperativeVectorMatrixInfoNV* data, std::string_view typeName)
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkConvertCooperativeVectorMatrixInfoEXT* data, std::string_view typeName)
 {
     const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
     if (data && data->decoded_value)
     {
-        [[maybe_unused]] const VkConvertCooperativeVectorMatrixInfoNV& decoded_value = *data->decoded_value;
-        [[maybe_unused]] const Decoded_VkConvertCooperativeVectorMatrixInfoNV& meta_struct = *data;
+        [[maybe_unused]] const VkConvertCooperativeVectorMatrixInfoEXT& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkConvertCooperativeVectorMatrixInfoEXT& meta_struct = *data;
         FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
         FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
         FieldToSqlite(statements, memberInfo, 2, "srcSize", decoded_value.srcSize, "size_t");
@@ -19164,9 +19164,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
         FieldToSqlite(statements, memberInfo, 7, "dstComponentType", decoded_value.dstComponentType, "VkComponentTypeKHR");
         FieldToSqlite(statements, memberInfo, 8, "numRows", decoded_value.numRows, "uint32_t");
         FieldToSqlite(statements, memberInfo, 9, "numColumns", decoded_value.numColumns, "uint32_t");
-        FieldToSqlite(statements, memberInfo, 10, "srcLayout", decoded_value.srcLayout, "VkCooperativeVectorMatrixLayoutNV");
+        FieldToSqlite(statements, memberInfo, 10, "srcLayout", decoded_value.srcLayout, "VkCooperativeVectorMatrixLayoutEXT");
         FieldToSqlite(statements, memberInfo, 11, "srcStride", decoded_value.srcStride, "size_t");
-        FieldToSqlite(statements, memberInfo, 12, "dstLayout", decoded_value.dstLayout, "VkCooperativeVectorMatrixLayoutNV");
+        FieldToSqlite(statements, memberInfo, 12, "dstLayout", decoded_value.dstLayout, "VkCooperativeVectorMatrixLayoutEXT");
         FieldToSqlite(statements, memberInfo, 13, "dstStride", decoded_value.dstStride, "size_t");
         FieldToSqlite(statements, memberInfo, 14, "pNext", meta_struct.pNext);
     }
@@ -21608,6 +21608,20 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     }
 }
 
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX* data, std::string_view typeName)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        [[maybe_unused]] const VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX& meta_struct = *data;
+        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "multiLevelAccelerationStructure", static_cast<bool>(decoded_value.multiLevelAccelerationStructure), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 3, "pNext", meta_struct.pNext);
+    }
+}
+
 void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkCooperativeMatrixProperties2EXT* data, std::string_view typeName)
 {
     const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
@@ -21795,6 +21809,20 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     }
 }
 
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* data, std::string_view typeName)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        [[maybe_unused]] const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT& meta_struct = *data;
+        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "externalSemaphoreDrmSyncobj", static_cast<bool>(decoded_value.externalSemaphoreDrmSyncobj), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 3, "pNext", meta_struct.pNext);
+    }
+}
+
 void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT* data, std::string_view typeName)
 {
     const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
@@ -21861,6 +21889,36 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
         FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
         FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
         FieldToSqlite(statements, memberInfo, 2, "cooperativeMatrixDecodeVector", static_cast<bool>(decoded_value.cooperativeMatrixDecodeVector), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 3, "pNext", meta_struct.pNext);
+    }
+}
+
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceCooperativeVectorFeaturesEXT* data, std::string_view typeName)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        [[maybe_unused]] const VkPhysicalDeviceCooperativeVectorFeaturesEXT& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkPhysicalDeviceCooperativeVectorFeaturesEXT& meta_struct = *data;
+        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "cooperativeVector", static_cast<bool>(decoded_value.cooperativeVector), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 3, "cooperativeVectorTraining", static_cast<bool>(decoded_value.cooperativeVectorTraining), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 4, "cooperativeVectorRobustBufferAccess", static_cast<bool>(decoded_value.cooperativeVectorRobustBufferAccess), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 5, "pNext", meta_struct.pNext);
+    }
+}
+
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* data, std::string_view typeName)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        [[maybe_unused]] const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT& meta_struct = *data;
+        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "shaderEarlyAndLateFragmentTests", static_cast<bool>(decoded_value.shaderEarlyAndLateFragmentTests), "VkBool32");
         FieldToSqlite(statements, memberInfo, 3, "pNext", meta_struct.pNext);
     }
 }
@@ -21934,6 +21992,36 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
         FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
         FieldToSqlite(statements, memberInfo, 2, "alignment", decoded_value.alignment, "uint32_t");
         FieldToSqlite(statements, memberInfo, 3, "pNext", meta_struct.pNext);
+    }
+}
+
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* data, std::string_view typeName)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        [[maybe_unused]] const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV& meta_struct = *data;
+        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "ycbcrImageMipmaps", static_cast<bool>(decoded_value.ycbcrImageMipmaps), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 3, "pNext", meta_struct.pNext);
+    }
+}
+
+void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, std::string_view fieldName, const Decoded_VkYcbcrImageMipmapsImageFormatPropertiesNV* data, std::string_view typeName)
+{
+    const uint64_t structId = RecordStruct(statements, fieldInfo, fieldIndex, fieldName, typeName);
+    if (data && data->decoded_value)
+    {
+        [[maybe_unused]] const VkYcbcrImageMipmapsImageFormatPropertiesNV& decoded_value = *data->decoded_value;
+        [[maybe_unused]] const Decoded_VkYcbcrImageMipmapsImageFormatPropertiesNV& meta_struct = *data;
+        FieldInfo memberInfo = {.eventId = fieldInfo.eventId, .structId = structId, .arrayId = 0, .arrayIndex = 0};
+        FieldToSqlite(statements, memberInfo, 1, "sType", decoded_value.sType, "VkStructureType");
+        FieldToSqlite(statements, memberInfo, 2, "multiLevelViews", static_cast<bool>(decoded_value.multiLevelViews), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 3, "multiLevelYcbcrConversion", static_cast<bool>(decoded_value.multiLevelYcbcrConversion), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 4, "preciseLevelDimensions", static_cast<bool>(decoded_value.preciseLevelDimensions), "VkBool32");
+        FieldToSqlite(statements, memberInfo, 5, "pNext", meta_struct.pNext);
     }
 }
 
@@ -28130,12 +28218,12 @@ void InsertPNext_VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV(VulkanSql
     FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
 }
 
-void InsertPNext_VkPhysicalDeviceCooperativeVectorPropertiesNV(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+void InsertPNext_VkPhysicalDeviceCooperativeVectorPropertiesEXT(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
 {
-    static constexpr std::string_view name = "VkPhysicalDeviceCooperativeVectorPropertiesNV";
+    static constexpr std::string_view name = "VkPhysicalDeviceCooperativeVectorPropertiesEXT";
 
     // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
-    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceCooperativeVectorPropertiesNV*>(data->GetMetaStructPointer());
+    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceCooperativeVectorPropertiesEXT*>(data->GetMetaStructPointer());
     FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
 }
 
@@ -29066,6 +29154,15 @@ void InsertPNext_VkPhysicalDeviceComputeOccupancyPriorityFeaturesNV(VulkanSqlite
     FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
 }
 
+void InsertPNext_VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+{
+    static constexpr std::string_view name = "VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX";
+
+    // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
+    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX*>(data->GetMetaStructPointer());
+    FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
+}
+
 void InsertPNext_VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
 {
     static constexpr std::string_view name = "VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT";
@@ -29156,6 +29253,15 @@ void InsertPNext_VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM(VulkanS
     FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
 }
 
+void InsertPNext_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+{
+    static constexpr std::string_view name = "VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT";
+
+    // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
+    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(data->GetMetaStructPointer());
+    FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
+}
+
 void InsertPNext_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
 {
     static constexpr std::string_view name = "VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT";
@@ -29201,6 +29307,24 @@ void InsertPNext_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(VulkanS
     FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
 }
 
+void InsertPNext_VkPhysicalDeviceCooperativeVectorFeaturesEXT(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+{
+    static constexpr std::string_view name = "VkPhysicalDeviceCooperativeVectorFeaturesEXT";
+
+    // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
+    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(data->GetMetaStructPointer());
+    FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
+}
+
+void InsertPNext_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+{
+    static constexpr std::string_view name = "VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT";
+
+    // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
+    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(data->GetMetaStructPointer());
+    FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
+}
+
 void InsertPNext_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
 {
     static constexpr std::string_view name = "VkPhysicalDevicePrivateDataBaseHandleFeaturesNV";
@@ -29243,6 +29367,24 @@ void InsertPNext_VkBufferDeviceAddressAlignmentAllocateInfoVALVE(VulkanSqlitePre
 
     // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
     const auto* pnext = reinterpret_cast<const Decoded_VkBufferDeviceAddressAlignmentAllocateInfoVALVE*>(data->GetMetaStructPointer());
+    FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
+}
+
+void InsertPNext_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+{
+    static constexpr std::string_view name = "VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV";
+
+    // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
+    const auto* pnext = reinterpret_cast<const Decoded_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(data->GetMetaStructPointer());
+    FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
+}
+
+void InsertPNext_VkYcbcrImageMipmapsImageFormatPropertiesNV(VulkanSqlitePreparedStatements& statements, const FieldInfo& fieldInfo, size_t fieldIndex, const std::string_view& fieldName, const PNextNode* data)
+{
+    static constexpr std::string_view name = "VkYcbcrImageMipmapsImageFormatPropertiesNV";
+
+    // the typed FieldToSqlite overload records the struct (and the parent's member pointing to it) itself
+    const auto* pnext = reinterpret_cast<const Decoded_VkYcbcrImageMipmapsImageFormatPropertiesNV*>(data->GetMetaStructPointer());
     FieldToSqlite(statements, fieldInfo, fieldIndex, fieldName, pnext, name);
 }
 
@@ -29995,7 +30137,7 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM: { InsertPNext_VkPhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV: { InsertPNext_VkPhysicalDeviceRayTracingInvocationReorderPropertiesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV: { InsertPNext_VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
-            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: { InsertPNext_VkPhysicalDeviceCooperativeVectorPropertiesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT: { InsertPNext_VkPhysicalDeviceCooperativeVectorPropertiesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV: { InsertPNext_VkPhysicalDeviceCooperativeVectorFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV: { InsertPNext_VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV: { InsertPNext_VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
@@ -30099,6 +30241,7 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC: { InsertPNext_VkPhysicalDevicePipelineCacheIncrementalModeFeaturesSEC(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV: { InsertPNext_VkPhysicalDeviceComputeOccupancyPriorityFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX: { InsertPNext_VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceShaderSubgroupPartitionedFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM: { InsertPNext_VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM(statements, fieldInfo, fieldIndex, fieldName, data); break; }
@@ -30109,16 +30252,21 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM: { InsertPNext_VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM: { InsertPNext_VkDataGraphPipelineNeuralStatisticsCreateInfoARM(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM: { InsertPNext_VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT: { InsertPNext_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceImageTilingControlFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT: { InsertPNext_VkImageTilingControlCreateInfoEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV: { InsertPNext_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceCooperativeVectorFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT: { InsertPNext_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV: { InsertPNext_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL: { InsertPNext_VkPhysicalDeviceInfoPropertiesINTEL(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE: { InsertPNext_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE: { InsertPNext_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE: { InsertPNext_VkBufferDeviceAddressAlignmentAllocateInfoVALVE(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV: { InsertPNext_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
+            case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV: { InsertPNext_VkYcbcrImageMipmapsImageFormatPropertiesNV(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE: { InsertPNext_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE: { InsertPNext_VkHdrSmpteSt209450GOOGLE(statements, fieldInfo, fieldIndex, fieldName, data); break; }
             case VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE: { InsertPNext_VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(statements, fieldInfo, fieldIndex, fieldName, data); break; }

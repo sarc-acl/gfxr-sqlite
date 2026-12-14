@@ -11114,7 +11114,7 @@ template <> void StructFromApiDump<VkPhysicalDeviceRayTracingInvocationReorderFe
     ctx.UInt32Value(value["rayTracingInvocationReorder"]);
 }
 
-template <> void StructFromApiDump<VkPhysicalDeviceCooperativeVectorPropertiesNV>(ApiDumpContext& ctx, const ApiDumpNode& value)
+template <> void StructFromApiDump<VkPhysicalDeviceCooperativeVectorPropertiesEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
 {
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
     PNextFromApiDump(ctx, value["pNext"]);
@@ -11132,7 +11132,7 @@ template <> void StructFromApiDump<VkPhysicalDeviceCooperativeVectorFeaturesNV>(
     ctx.UInt32Value(value["cooperativeVectorTraining"]);
 }
 
-template <> void StructFromApiDump<VkCooperativeVectorPropertiesNV>(ApiDumpContext& ctx, const ApiDumpNode& value)
+template <> void StructFromApiDump<VkCooperativeVectorPropertiesEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
 {
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
     PNextFromApiDump(ctx, value["pNext"]);
@@ -11144,7 +11144,7 @@ template <> void StructFromApiDump<VkCooperativeVectorPropertiesNV>(ApiDumpConte
     ctx.UInt32Value(value["transpose"]);
 }
 
-template <> void StructFromApiDump<VkConvertCooperativeVectorMatrixInfoNV>(ApiDumpContext& ctx, const ApiDumpNode& value)
+template <> void StructFromApiDump<VkConvertCooperativeVectorMatrixInfoEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
 {
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
     PNextFromApiDump(ctx, value["pNext"]);
@@ -11156,9 +11156,9 @@ template <> void StructFromApiDump<VkConvertCooperativeVectorMatrixInfoNV>(ApiDu
     ctx.EnumValue(value["dstComponentType"], EnumFromString_VkComponentTypeKHR);
     ctx.UInt32Value(value["numRows"]);
     ctx.UInt32Value(value["numColumns"]);
-    ctx.EnumValue(value["srcLayout"], EnumFromString_VkCooperativeVectorMatrixLayoutNV);
+    ctx.EnumValue(value["srcLayout"], EnumFromString_VkCooperativeVectorMatrixLayoutEXT);
     ctx.SizeTValue(value["srcStride"]);
-    ctx.EnumValue(value["dstLayout"], EnumFromString_VkCooperativeVectorMatrixLayoutNV);
+    ctx.EnumValue(value["dstLayout"], EnumFromString_VkCooperativeVectorMatrixLayoutEXT);
     ctx.SizeTValue(value["dstStride"]);
 }
 
@@ -12512,6 +12512,13 @@ template <> void StructFromApiDump<VkPhysicalDeviceComputeOccupancyPriorityFeatu
     ctx.UInt32Value(value["computeOccupancyPriority"]);
 }
 
+template <> void StructFromApiDump<VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX>(ApiDumpContext& ctx, const ApiDumpNode& value)
+{
+    ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
+    PNextFromApiDump(ctx, value["pNext"]);
+    ctx.UInt32Value(value["multiLevelAccelerationStructure"]);
+}
+
 template <> void StructFromApiDump<VkCooperativeMatrixProperties2EXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
 {
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
@@ -12615,6 +12622,13 @@ template <> void StructFromApiDump<VkDataGraphPipelineSessionNeuralStatisticsCre
     ctx.EnumValue(value["mode"], EnumFromString_VkNeuralAcceleratorStatisticsModeARM);
 }
 
+template <> void StructFromApiDump<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
+{
+    ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
+    PNextFromApiDump(ctx, value["pNext"]);
+    ctx.UInt32Value(value["externalSemaphoreDrmSyncobj"]);
+}
+
 template <> void StructFromApiDump<VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
 {
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
@@ -12648,6 +12662,22 @@ template <> void StructFromApiDump<VkPhysicalDeviceCooperativeMatrixDecodeVector
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
     PNextFromApiDump(ctx, value["pNext"]);
     ctx.UInt32Value(value["cooperativeMatrixDecodeVector"]);
+}
+
+template <> void StructFromApiDump<VkPhysicalDeviceCooperativeVectorFeaturesEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
+{
+    ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
+    PNextFromApiDump(ctx, value["pNext"]);
+    ctx.UInt32Value(value["cooperativeVector"]);
+    ctx.UInt32Value(value["cooperativeVectorTraining"]);
+    ctx.UInt32Value(value["cooperativeVectorRobustBufferAccess"]);
+}
+
+template <> void StructFromApiDump<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT>(ApiDumpContext& ctx, const ApiDumpNode& value)
+{
+    ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
+    PNextFromApiDump(ctx, value["pNext"]);
+    ctx.UInt32Value(value["shaderEarlyAndLateFragmentTests"]);
 }
 
 template <> void StructFromApiDump<VkPhysicalDevicePrivateDataBaseHandleFeaturesNV>(ApiDumpContext& ctx, const ApiDumpNode& value)
@@ -12685,6 +12715,22 @@ template <> void StructFromApiDump<VkBufferDeviceAddressAlignmentAllocateInfoVAL
     ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
     PNextFromApiDump(ctx, value["pNext"]);
     ctx.UInt32Value(value["alignment"]);
+}
+
+template <> void StructFromApiDump<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV>(ApiDumpContext& ctx, const ApiDumpNode& value)
+{
+    ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
+    PNextFromApiDump(ctx, value["pNext"]);
+    ctx.UInt32Value(value["ycbcrImageMipmaps"]);
+}
+
+template <> void StructFromApiDump<VkYcbcrImageMipmapsImageFormatPropertiesNV>(ApiDumpContext& ctx, const ApiDumpNode& value)
+{
+    ctx.EnumValue(value["sType"], EnumFromString_VkStructureType);
+    PNextFromApiDump(ctx, value["pNext"]);
+    ctx.UInt32Value(value["multiLevelViews"]);
+    ctx.UInt32Value(value["multiLevelYcbcrConversion"]);
+    ctx.UInt32Value(value["preciseLevelDimensions"]);
 }
 
 template <> void StructFromApiDump<VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE>(ApiDumpContext& ctx, const ApiDumpNode& value)
