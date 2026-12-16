@@ -1,7 +1,7 @@
 #!/usr/bin/python3 -i
 #
 # Copyright (c) 2022-2023 LunarG, Inc.
-# Copyright (c) 2024 The Sokatoa Authors
+# Copyright (c) 2024-2026 The Sokatoa Authors
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to
@@ -129,7 +129,9 @@ class VulkanStructToSqliteBodyGenerator(VulkanBaseGenerator):
                     if (data && data->GetPointer())
                     {
                         const auto s_type = reinterpret_cast<const VkBaseInStructure*>(data->GetPointer())->sType;
-                        switch (s_type)
+                        // Switch on the integer, since gfxreconstruct keeps sTypes the Vulkan headers removed
+                        // (VK_KHR_portability_subset) and they are not enumerators of VkStructureType.
+                        switch (static_cast<uint32_t>(s_type))
                         {
             ''')
         body += "\n"

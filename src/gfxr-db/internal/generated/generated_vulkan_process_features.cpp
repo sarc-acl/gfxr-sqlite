@@ -104,7 +104,9 @@ void VulkanSqliteConsumerExt::ProcessVkDeviceCreateInfoPNext(
     while (pnext != nullptr)
     {
         auto header = reinterpret_cast<const VulkanMetaStructHeader*>(pnext->GetMetaStructPointer());
-        switch(*header->sType)
+        // Switch on the integer, since gfxreconstruct keeps sTypes the Vulkan headers removed
+        // (VK_KHR_portability_subset) and they are not enumerators of VkStructureType.
+        switch(static_cast<uint32_t>(*header->sType))
         {
             case gfxrecon::util::GetSType<VkPhysicalDeviceFeatures2>():
             {

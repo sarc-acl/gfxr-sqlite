@@ -1,7 +1,7 @@
 #!/usr/bin/python3 -i
 #
 # Copyright (c) 2022-2023 LunarG, Inc.
-# Copyright (c) 2024 The Sokatoa Project Authors
+# Copyright (c) 2024-2026 The Sokatoa Project Authors
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to
@@ -258,7 +258,12 @@ class VulkanEnumToSqliteBodyGenerator(VulkanBaseGenerator):
                     body = 'void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &fieldInfo, size_t fieldIndex, std::string_view fieldName, const {0}& value, std::string_view typeName)\n'
                 body += '{{\n'
                 if len(self.enumEnumerants[enum]):
-                    body += '    switch (value) {{\n'
+                    if enum == 'VkStructureType':
+                        # Switch on the integer, since gfxreconstruct keeps sTypes the Vulkan headers removed
+                        # (VK_KHR_portability_subset) and they are not enumerators of VkStructureType.
+                        body += '    switch (static_cast<uint32_t>(value)) {{\n'
+                    else:
+                        body += '    switch (value) {{\n'
                     for enumerant in self.enumEnumerants[enum]:
                         body += textwrap.indent(prefix='        ', text=textwrap.dedent('''\
                         case {0}:

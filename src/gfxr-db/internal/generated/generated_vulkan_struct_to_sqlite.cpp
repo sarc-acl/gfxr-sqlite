@@ -29501,7 +29501,9 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo& 
     if (data && data->GetPointer())
     {
         const auto s_type = reinterpret_cast<const VkBaseInStructure*>(data->GetPointer())->sType;
-        switch (s_type)
+        // Switch on the integer, since gfxreconstruct keeps sTypes the Vulkan headers removed
+        // (VK_KHR_portability_subset) and they are not enumerators of VkStructureType.
+        switch (static_cast<uint32_t>(s_type))
         {
 
             case VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO: { InsertPNext_VkShaderModuleCreateInfo(statements, fieldInfo, fieldIndex, fieldName, data); break; }

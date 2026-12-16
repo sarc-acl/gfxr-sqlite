@@ -82,7 +82,9 @@ void PNextFromApiDump(ApiDumpContext& ctx, const ApiDumpNode& value)
         return;
     }
 
-    switch (stype)
+    // Switch on the integer, since gfxreconstruct keeps sTypes the Vulkan headers removed
+    // (VK_KHR_portability_subset) and they are not enumerators of VkStructureType.
+    switch (static_cast<uint32_t>(stype))
     {
     case VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR:
         StructPtrFromApiDump<VkAccelerationStructureBuildGeometryInfoKHR>(ctx, value);

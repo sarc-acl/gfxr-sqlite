@@ -17050,7 +17050,7 @@ void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &
 
 void FieldToSqlite(VulkanSqlitePreparedStatements& statements, const FieldInfo &fieldInfo, size_t fieldIndex, std::string_view fieldName, const VkStructureType& value, std::string_view typeName)
 {
-    switch (value) {
+    switch (static_cast<uint32_t>(value)) {
         case VK_STRUCTURE_TYPE_APPLICATION_INFO:
             RecordField<std::string_view>(statements, fieldInfo, fieldIndex, fieldName, "VkStructureType", "VK_STRUCTURE_TYPE_APPLICATION_INFO");
             break;
